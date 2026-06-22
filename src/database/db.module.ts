@@ -1,12 +1,9 @@
-import { DynamicModule, Module, Global, Provider } from '@nestjs/common';
-import { DbService } from './db.service.js';
+import { DynamicModule, Module, Global, Provider } from "@nestjs/common";
+import { PrismaPg } from "@prisma/adapter-pg";
 
-import { PrismaClient } from '../database/orm/prisma/generated/client.js';
-import { PrismaSqlAdapter } from './adapters/sql/prisma-sql.adapter.js';
-import { PrismaPg } from '@prisma/adapter-pg';
-
-
-
+import { PrismaClient } from "../database/orm/prisma/generated/client.js";
+import { PrismaSqlAdapter } from "./adapters/sql/prisma-sql.adapter.js";
+import { DbService } from "./db.service.js";
 
 export interface DbModuleOptions {
   postgresUrl?: string;
@@ -23,17 +20,13 @@ export class DbModule {
     });
     const prismaSql = new PrismaClient({ adapter: sqlAdapter });
     providers.push({
-      provide: 'PRISMA_SQL_CLIENT',
+      provide: "PRISMA_SQL_CLIENT",
       useValue: prismaSql,
     });
     providers.push({
-      provide: 'SQL_ADAPTER',
+      provide: "SQL_ADAPTER",
       useClass: PrismaSqlAdapter,
     });
-
-
-
-
 
     return {
       exports: [DbService],

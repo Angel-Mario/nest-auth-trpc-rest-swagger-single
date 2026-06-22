@@ -4,16 +4,17 @@ import nestjs from "ultracite/oxlint/nestjs";
 import vitest from "ultracite/oxlint/vitest";
 
 export default defineConfig({
-  extends: [core, nestjs,
-    vitest,
-  ],
+  extends: [core, nestjs, vitest],
   ignorePatterns: core.ignorePatterns,
   overrides: [
     {
       files: ["**/*.{test,spec}.{ts,tsx,js,jsx}"],
       plugins: ["vitest"],
       rules: {
-        "vitest/consistent-test-filename": ["error",{"pattern":".*\\.(test|spec)\\.[tj]sx?$"}],
+        "vitest/consistent-test-filename": [
+          "error",
+          { pattern: ".*\\.(test|spec)\\.[tj]sx?$" },
+        ],
       },
     },
   ],

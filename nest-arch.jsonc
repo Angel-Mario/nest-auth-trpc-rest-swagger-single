@@ -7,45 +7,27 @@
 // This file is safe to delete.
 {
   "$schema": "./schema.json",
-  "addons": [
-    "husky",
-    "ultracite",
-    "scalar-ui"
-  ],
-  "api": [
-    "rest",
-    "trpc"
-  ],
+  "addons": ["husky", "ultracite", "scalar-ui"],
+  "api": ["rest", "trpc"],
   "architecture": "nest-api",
   "auth": "better-auth",
   "createdAt": "2026-06-22T13:32:23.703Z",
-  "database": [
-    "postgresql"
-  ],
+  "database": ["postgresql"],
   "description": "nest-auth-trpc-rest-swagger-single NestJS application",
-  "extras": [
-    "docker",
-    "swagger"
-  ],
+  "extras": ["docker", "swagger"],
   "formatter": "oxlint-oxfmt",
   "httpProvider": "express",
   "initGit": true,
   "installDependencies": true,
   "microservices": [],
-  "orm": [
-    "prisma"
-  ],
+  "orm": ["prisma"],
   "packageManager": "pnpm",
   "projectName": "nest-auth-trpc-rest-swagger-single",
   "projectType": "single",
   "reproducibleCommand": "pnpm create nest-arch@latest nest-auth-trpc-rest-swagger-single --package-manager pnpm --http-provider express --project-type single --architecture nest-api --database postgresql --orm prisma --api rest trpc --auth better-auth --extras docker swagger --microservices none --addons husky ultracite scalar-ui --formatter oxlint-oxfmt --install-dependencies yes --git --ultracite-editors universal --ultracite-agents universal --ultracite-install-skill no",
-  "ultraciteAgents": [
-    "universal"
-  ],
-  "ultraciteEditors": [
-    "universal"
-  ],
+  "ultraciteAgents": ["universal"],
+  "ultraciteEditors": ["universal"],
   "ultraciteHooks": [],
   "ultraciteInstallSkill": "no",
-  "version": "0.0.1"
+  "version": "0.0.1",
 }

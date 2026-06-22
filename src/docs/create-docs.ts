@@ -3,11 +3,8 @@
 /* oxlint-disable import/no-unresolved */
 
 import type { INestApplication } from "@nestjs/common";
-import {
-  DocumentBuilder,
-  SwaggerModule,
-  type OpenAPIObject,
-} from "@nestjs/swagger";
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import type { OpenAPIObject } from '@nestjs/swagger';
 
 interface DocsIntegrations {
   betterAuth?: {
@@ -41,7 +38,10 @@ function addPrefixToPaths(paths: Record<string, unknown>, prefix: string) {
   );
 }
 
-function mergeOpenApiSpecs(baseSpec: OpenAPIObject, ...extraSpecs: OpenAPIObject[]) {
+function mergeOpenApiSpecs(
+  baseSpec: OpenAPIObject,
+  ...extraSpecs: OpenAPIObject[]
+) {
   const specs = [baseSpec, ...extraSpecs];
 
   return {
@@ -85,7 +85,9 @@ async function applyZodCleanup(
     }
 
     if (options?.withFastify === true) {
-      return cleanupOpenApiDoc(baseSpec, { withFastify: true }) as OpenAPIObject;
+      return cleanupOpenApiDoc(baseSpec, {
+        withFastify: true,
+      }) as OpenAPIObject;
     }
 
     return cleanupOpenApiDoc(baseSpec) as OpenAPIObject;
@@ -108,7 +110,9 @@ async function applyBetterAuthSpec(
     generateOpenAPISchema?: () => OpenAPIObject | Promise<OpenAPIObject>;
   };
 
-  const schemaGenerator = authInstance.api?.generateOpenAPISchema ?? authInstance.generateOpenAPISchema;
+  const schemaGenerator =
+    authInstance.api?.generateOpenAPISchema ??
+    authInstance.generateOpenAPISchema;
 
   if (typeof schemaGenerator !== "function") {
     return null;
@@ -132,9 +136,7 @@ async function applyBetterAuthSpec(
   }
 }
 
-async function applyTrpcSpec(
-  options?: NonNullable<DocsIntegrations["trpc"]>
-) {
+async function applyTrpcSpec(options?: NonNullable<DocsIntegrations["trpc"]>) {
   if (!options?.routerFilePath) {
     return null;
   }
@@ -146,11 +148,14 @@ async function applyTrpcSpec(
       return null;
     }
 
-    const generatedDocument = await generateOpenAPIDocument(options.routerFilePath, {
-      exportName: options.exportName ?? "AppRouter",
-      title: options.title ?? "tRPC API",
-      version: options.version ?? "1.0.0",
-    });
+    const generatedDocument = await generateOpenAPIDocument(
+      options.routerFilePath,
+      {
+        exportName: options.exportName ?? "AppRouter",
+        title: options.title ?? "tRPC API",
+        version: options.version ?? "1.0.0",
+      }
+    );
 
     const trpcSpec = generatedDocument as OpenAPIObject;
     const prefix = options.pathPrefix ?? "/trpc";
@@ -171,8 +176,8 @@ async function applyTrpcSpec(
 function createEmptyBaseSpec(options: CreateDocsOptions): OpenAPIObject {
   return {
     info: {
-      title: options.title ?? "NestJS API",
       description: options.description ?? "Generated with Nest Arch",
+      title: options.title ?? "NestJS API",
       version: options.version ?? "1.0.0",
     },
     openapi: "3.1.0",
@@ -209,7 +214,9 @@ export async function createDocs(
 
   const additionalSpecs: OpenAPIObject[] = [];
 
-  const betterAuthSpec = await applyBetterAuthSpec(options.integrations?.betterAuth);
+  const betterAuthSpec = await applyBetterAuthSpec(
+    options.integrations?.betterAuth
+  );
   if (betterAuthSpec) {
     additionalSpecs.push(betterAuthSpec);
   }

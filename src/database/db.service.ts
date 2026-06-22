@@ -1,12 +1,14 @@
-import { Injectable, Inject } from '@nestjs/common';
-import type { ISqlAdapter } from './adapters/interfaces/db-adapter.interface.js';
-import type { PrismaClient } from './orm/prisma/generated/client.js';
+import { Injectable, Inject } from "@nestjs/common";
+
+import type { ISqlAdapter } from "./adapters/interfaces/db-adapter.interface.js";
+import type { PrismaClient } from "./orm/prisma/generated/client.js";
+
 type SqlClient = PrismaClient;
 
 @Injectable()
 export class DbService {
   constructor(
-    @Inject('SQL_ADAPTER') public readonly sql: ISqlAdapter<SqlClient>
+    @Inject("SQL_ADAPTER") public readonly sql: ISqlAdapter<SqlClient>
   ) {}
 
   get raw() {

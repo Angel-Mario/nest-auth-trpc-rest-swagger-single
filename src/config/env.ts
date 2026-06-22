@@ -25,6 +25,8 @@ export const env = createEnv({
   runtimeEnv: process.env,
 
   server: {
+    BETTER_AUTH_SECRET: z.string().min(32),
+    BETTER_AUTH_URL: z.url(),
     CORS_ORIGIN: z.string().default("*"),
     NODE_ENV: z
       .enum(["development", "production", "test"])
@@ -34,7 +36,5 @@ export const env = createEnv({
       .transform((val) => Number.parseInt(val, 10))
       .default(3000),
     POSTGRES_URL: z.url(),
-    BETTER_AUTH_SECRET: z.string().min(32),
-    BETTER_AUTH_URL: z.url(),
   },
 });

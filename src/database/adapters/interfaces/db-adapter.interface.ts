@@ -3,4 +3,3 @@ export interface ISqlAdapter<TClient = unknown> {
   execute(sql: string, params?: unknown[]): Promise<unknown>;
   getClient(): TClient;
 }
-

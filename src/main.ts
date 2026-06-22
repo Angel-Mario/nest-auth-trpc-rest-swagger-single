@@ -1,11 +1,11 @@
-import { NestFactory } from "@nestjs/core";
 import { Logger } from "@nestjs/common";
+import { NestFactory } from "@nestjs/core";
+import { apiReference } from "@scalar/nestjs-api-reference";
 
 import { AppModule } from "./app.module.js";
+import { auth } from "./auth/auth.js";
 import { env } from "./config/env.js";
 import { createDocs } from "./docs/create-docs.js";
-import { apiReference } from "@scalar/nestjs-api-reference";
-import { auth } from "./auth/auth.js";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bodyParser: false });
@@ -19,27 +19,29 @@ async function bootstrap() {
     apiReference({
       content: await createDocs(app, {
         description: "nest-auth-trpc-rest-swagger-single NestJS application",
-        title: "NestAuthTrpcRestSwaggerSingle API",
         integrations: {
           betterAuth: {
             auth,
             pathPrefix: "/api/auth",
           },
           trpc: {
-            routerFilePath: "./src/trpc/router.ts",
             pathPrefix: "/trpc",
+            routerFilePath: "./src/trpc/router.ts",
           },
           zod: {
             withFastify: false,
           },
-        },        
+        },
+        title: "NestAuthTrpcRestSwaggerSingle API",
         version: "1.0.0",
       }),
       pageTitle: "NestAuthTrpcRestSwaggerSingle API Docs",
       theme: "default",
-    }),
+    })
   );
-  Logger.log(`Swagger documentation available at http://localhost:${env.PORT ?? 3000}${docsPath}`);
+  Logger.log(
+    `Swagger documentation available at http://localhost:${env.PORT ?? 3000}${docsPath}`
+  );
   await app.listen(env.PORT ?? 3000);
 }
 await bootstrap();

@@ -1,6 +1,7 @@
 import { Controller, Get } from "@nestjs/common";
 import { ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import { AllowAnonymous } from "@thallesp/nestjs-better-auth";
+
 import { AppService } from "./app.service.js";
 
 @ApiTags("App")
@@ -10,7 +11,7 @@ export class AppController {
 
   @AllowAnonymous()
   @ApiOperation({ summary: "Get application status" })
-  @ApiResponse({ status: 200, description: "Returns a hello world message" })
+  @ApiResponse({ description: "Returns a hello world message", status: 200 })
   @Get()
   getHello(): string {
     return this.appService.getHello();

@@ -19,28 +19,15 @@
     },
     "api": {
       "items": {
-        "enum": [
-          "rest",
-          "trpc",
-          "graphql"
-        ]
+        "enum": ["rest", "trpc", "graphql"]
       },
       "type": "array"
     },
     "architecture": {
-      "enum": [
-        "nest-api",
-        "nest-gateway",
-        "nest-microservice"
-      ]
+      "enum": ["nest-api", "nest-gateway", "nest-microservice"]
     },
     "auth": {
-      "enum": [
-        "passport",
-        "better-auth",
-        "better-auth:stateless",
-        "none"
-      ]
+      "enum": ["passport", "better-auth", "better-auth:stateless", "none"]
     },
     "createdAt": {
       "format": "date-time",
@@ -48,12 +35,7 @@
     },
     "database": {
       "items": {
-        "enum": [
-          "postgresql",
-          "mysql",
-          "sqlite",
-          "mongodb"
-        ]
+        "enum": ["postgresql", "mysql", "sqlite", "mongodb"]
       },
       "type": "array"
     },
@@ -82,10 +64,7 @@
       ]
     },
     "httpProvider": {
-      "enum": [
-        "express",
-        "fastify"
-      ]
+      "enum": ["express", "fastify"]
     },
     "initGit": {
       "type": "boolean"
@@ -95,43 +74,24 @@
     },
     "microservices": {
       "items": {
-        "enum": [
-          "redis",
-          "mqtt",
-          "nats",
-          "rabbitmq",
-          "kafka",
-          "grpc"
-        ]
+        "enum": ["redis", "mqtt", "nats", "rabbitmq", "kafka", "grpc"]
       },
       "type": "array"
     },
     "orm": {
       "items": {
-        "enum": [
-          "prisma",
-          "typeorm",
-          "drizzle"
-        ]
+        "enum": ["prisma", "typeorm", "drizzle"]
       },
       "type": "array"
     },
     "packageManager": {
-      "enum": [
-        "pnpm",
-        "npm",
-        "yarn",
-        "bun"
-      ]
+      "enum": ["pnpm", "npm", "yarn", "bun"]
     },
     "projectName": {
       "type": "string"
     },
     "projectType": {
-      "enum": [
-        "single",
-        "monorepo"
-      ]
+      "enum": ["single", "monorepo"]
     },
     "reproducibleCommand": {
       "type": "string"
@@ -204,21 +164,12 @@
     },
     "ultraciteHooks": {
       "items": {
-        "enum": [
-          "cursor",
-          "windsurf",
-          "codebuddy",
-          "claude",
-          "copilot"
-        ]
+        "enum": ["cursor", "windsurf", "codebuddy", "claude", "copilot"]
       },
       "type": "array"
     },
     "ultraciteInstallSkill": {
-      "enum": [
-        "yes",
-        "no"
-      ]
+      "enum": ["yes", "no"]
     },
     "version": {
       "type": "string"
