@@ -1,0 +1,253 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "NestArch project configuration metadata file schema",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "addons": {
+      "items": {
+        "enum": [
+          "agent-skills",
+          "husky",
+          "ultracite",
+          "nestjs-zod",
+          "scalar-ui"
+        ]
+      },
+      "type": "array"
+    },
+    "api": {
+      "items": {
+        "enum": [
+          "rest",
+          "trpc",
+          "graphql"
+        ]
+      },
+      "type": "array"
+    },
+    "architecture": {
+      "enum": [
+        "nest-api",
+        "nest-gateway",
+        "nest-microservice"
+      ]
+    },
+    "auth": {
+      "enum": [
+        "passport",
+        "better-auth",
+        "better-auth:stateless",
+        "none"
+      ]
+    },
+    "createdAt": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "database": {
+      "items": {
+        "enum": [
+          "postgresql",
+          "mysql",
+          "sqlite",
+          "mongodb"
+        ]
+      },
+      "type": "array"
+    },
+    "description": {
+      "type": "string"
+    },
+    "extras": {
+      "items": {
+        "enum": [
+          "docker",
+          "health-check",
+          "rate-limiting",
+          "swagger",
+          "packages/shared"
+        ]
+      },
+      "type": "array"
+    },
+    "formatter": {
+      "enum": [
+        "biome",
+        "eslint-prettier-stylelint",
+        "eslint-prettier-no-stylelint",
+        "oxlint-oxfmt",
+        "none"
+      ]
+    },
+    "httpProvider": {
+      "enum": [
+        "express",
+        "fastify"
+      ]
+    },
+    "initGit": {
+      "type": "boolean"
+    },
+    "installDependencies": {
+      "type": "boolean"
+    },
+    "microservices": {
+      "items": {
+        "enum": [
+          "redis",
+          "mqtt",
+          "nats",
+          "rabbitmq",
+          "kafka",
+          "grpc"
+        ]
+      },
+      "type": "array"
+    },
+    "orm": {
+      "items": {
+        "enum": [
+          "prisma",
+          "typeorm",
+          "drizzle"
+        ]
+      },
+      "type": "array"
+    },
+    "packageManager": {
+      "enum": [
+        "pnpm",
+        "npm",
+        "yarn",
+        "bun"
+      ]
+    },
+    "projectName": {
+      "type": "string"
+    },
+    "projectType": {
+      "enum": [
+        "single",
+        "monorepo"
+      ]
+    },
+    "reproducibleCommand": {
+      "type": "string"
+    },
+    "ultraciteAgents": {
+      "items": {
+        "enum": [
+          "universal",
+          "claude",
+          "codex",
+          "jules",
+          "replit",
+          "devin",
+          "lovable",
+          "zencoder",
+          "ona",
+          "openclaw",
+          "continue",
+          "snowflake-cortex",
+          "deepagents",
+          "qoder",
+          "kimi-cli",
+          "mcpjam",
+          "mux",
+          "pi",
+          "adal",
+          "copilot",
+          "cline",
+          "amp",
+          "aider",
+          "firebase-studio",
+          "open-hands",
+          "gemini",
+          "junie",
+          "augmentcode",
+          "kilo-code",
+          "goose",
+          "roo-code",
+          "warp",
+          "droid",
+          "opencode",
+          "crush",
+          "qwen",
+          "amazon-q-cli",
+          "firebender",
+          "cursor-cli",
+          "mistral-vibe",
+          "vercel"
+        ]
+      },
+      "type": "array"
+    },
+    "ultraciteEditors": {
+      "items": {
+        "enum": [
+          "universal",
+          "vscode",
+          "cursor",
+          "windsurf",
+          "antigravity",
+          "kiro",
+          "trae",
+          "void",
+          "bob",
+          "codebuddy",
+          "zed"
+        ]
+      },
+      "type": "array"
+    },
+    "ultraciteHooks": {
+      "items": {
+        "enum": [
+          "cursor",
+          "windsurf",
+          "codebuddy",
+          "claude",
+          "copilot"
+        ]
+      },
+      "type": "array"
+    },
+    "ultraciteInstallSkill": {
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "createdAt",
+    "reproducibleCommand",
+    "projectName",
+    "packageManager",
+    "httpProvider",
+    "projectType",
+    "architecture",
+    "database",
+    "orm",
+    "api",
+    "auth",
+    "extras",
+    "microservices",
+    "addons",
+    "initGit",
+    "formatter",
+    "installDependencies",
+    "ultraciteEditors",
+    "ultraciteAgents",
+    "ultraciteHooks",
+    "ultraciteInstallSkill"
+  ],
+  "title": "NestArchMetadata",
+  "type": "object"
+}

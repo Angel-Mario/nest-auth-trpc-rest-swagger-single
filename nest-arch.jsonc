@@ -1,0 +1,51 @@
+// nest-arch
+//
+// Project scaffolding tool for NestJS applications
+//
+// This file records the options used to generate this project.
+// It can be used to reproduce the exact same project setup.
+// This file is safe to delete.
+{
+  "$schema": "./schema.json",
+  "addons": [
+    "husky",
+    "ultracite",
+    "scalar-ui"
+  ],
+  "api": [
+    "rest",
+    "trpc"
+  ],
+  "architecture": "nest-api",
+  "auth": "better-auth",
+  "createdAt": "2026-06-22T13:32:23.703Z",
+  "database": [
+    "postgresql"
+  ],
+  "description": "nest-auth-trpc-rest-swagger-single NestJS application",
+  "extras": [
+    "docker",
+    "swagger"
+  ],
+  "formatter": "oxlint-oxfmt",
+  "httpProvider": "express",
+  "initGit": true,
+  "installDependencies": true,
+  "microservices": [],
+  "orm": [
+    "prisma"
+  ],
+  "packageManager": "pnpm",
+  "projectName": "nest-auth-trpc-rest-swagger-single",
+  "projectType": "single",
+  "reproducibleCommand": "pnpm create nest-arch@latest nest-auth-trpc-rest-swagger-single --package-manager pnpm --http-provider express --project-type single --architecture nest-api --database postgresql --orm prisma --api rest trpc --auth better-auth --extras docker swagger --microservices none --addons husky ultracite scalar-ui --formatter oxlint-oxfmt --install-dependencies yes --git --ultracite-editors universal --ultracite-agents universal --ultracite-install-skill no",
+  "ultraciteAgents": [
+    "universal"
+  ],
+  "ultraciteEditors": [
+    "universal"
+  ],
+  "ultraciteHooks": [],
+  "ultraciteInstallSkill": "no",
+  "version": "0.0.1"
+}
