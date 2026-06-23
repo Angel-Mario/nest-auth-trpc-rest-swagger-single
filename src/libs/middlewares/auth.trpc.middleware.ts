@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { AuthService } from "@thallesp/nestjs-better-auth";
 import { TRPCError } from "@trpc/server";
 import {
   MiddlewareOptions,
@@ -7,16 +8,20 @@ import {
 } from "nestjs-trpc";
 import type { ContextOptions } from "nestjs-trpc";
 
-import { auth } from "../../auth/auth.js";
+import { createAuth } from "../../auth/auth.js";
+
+type AppAuth = ReturnType<typeof createAuth>;
 
 @Injectable()
 export class AuthTRPCMiddleware implements TRPCMiddleware {
+  constructor(private readonly authService: AuthService<AppAuth>) {}
+
   async use(
     opts: MiddlewareOptions<ContextOptions>
   ): Promise<MiddlewareResponse> {
     const { ctx, next } = opts;
 
-    const session = await auth.api.getSession({
+    const session = await this.authService.api.getSession({
       headers: ctx.req.headers,
     });
 
@@ -27,7 +32,6 @@ export class AuthTRPCMiddleware implements TRPCMiddleware {
       });
     }
 
-    // `ctx` is now typed as AuthReturnContext — only valid shapes are accepted
     return next({
       ctx: {
         ...ctx,
