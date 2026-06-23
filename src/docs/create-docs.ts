@@ -1,10 +1,11 @@
+// oxlint-disable no-unused-vars
 // @ts-nocheck
 /* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access, import/no-unresolved */
 /* oxlint-disable import/no-unresolved */
 
 import type { INestApplication } from "@nestjs/common";
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import type { OpenAPIObject } from '@nestjs/swagger';
+import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
+import type { OpenAPIObject } from "@nestjs/swagger";
 
 interface DocsIntegrations {
   betterAuth?: {
@@ -166,7 +167,6 @@ async function applyTrpcSpec(options?: NonNullable<DocsIntegrations["trpc"]>) {
         prefix
       ) as unknown as OpenAPIObject["paths"];
     }
-
     return trpcSpec;
   } catch {
     return null;

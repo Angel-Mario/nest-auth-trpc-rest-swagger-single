@@ -26,6 +26,7 @@ export default defineConfig({
     "typescript/ban-ts-comment": "off",
     "typescript/consistent-type-imports": "off",
     "typescript/no-extraneous-class": "off",
+    "typescript/no-non-null-assertion": "off",
     "typescript/parameter-properties": "off",
     "unicorn/no-static-only-class": "off",
   },

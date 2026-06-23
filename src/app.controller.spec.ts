@@ -1,4 +1,5 @@
 // oxlint-disable vitest/require-mock-type-parameters
+//this whole file its for the api rest layer
 import type { TestingModule } from "@nestjs/testing";
 import { Test } from "@nestjs/testing";
 import { beforeEach, describe, expect, it, vi } from "vitest";

@@ -26,7 +26,7 @@ async function bootstrap() {
           },
           trpc: {
             pathPrefix: "/trpc",
-            routerFilePath: "./src/trpc/router.ts",
+            routerFilePath: "./src/libs/trpc/@generated/server.ts",
           },
           zod: {
             withFastify: false,
@@ -39,9 +39,11 @@ async function bootstrap() {
       theme: "default",
     })
   );
-  Logger.log(
+  const logger = new Logger("Main");
+  logger.log(
     `Swagger documentation available at http://localhost:${env.PORT ?? 3000}${docsPath}`
   );
   await app.listen(env.PORT ?? 3000);
+  logger.log(`Started backend server on http://localhost:${env.PORT}/api`);
 }
 await bootstrap();
